@@ -1,0 +1,82 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* -------------------------------------------------
+   Global theme variables (Tailwind dark mode style)
+   ------------------------------------------------- */
+:root {
+  --bg-gradient: linear-gradient(to bottom right, #111827, #1f2937, #1e3a8a);
+  --card-bg: rgba(255, 255, 255, 0.08);
+  --card-border: rgba(255, 255, 255, 0.1);
+  --text-primary: #f9fafb;
+  --text-secondary: #d1d5db;
+  --accent: #3b82f6;
+}
+[data-theme="light"] {
+  --bg-gradient: linear-gradient(to bottom right, #f3f4f6, #e5e7eb, #dbeafe);
+  --card-bg: rgba(255, 255, 255, 0.85);
+  --card-border: rgba(0, 0, 0, 0.08);
+  --text-primary: #1f2937;
+  --text-secondary: #4b5563;
+  --accent: #2563eb;
+}
+[data-theme="purple"] {
+  --bg-gradient: linear-gradient(to bottom right, #2e1065, #4c1d95, #5b21b6);
+  --card-bg: rgba(255, 255, 255, 0.06);
+  --card-border: rgba(255, 255, 255, 0.12);
+  --text-primary: #e9d5ff;
+  --text-secondary: #c4b5fd;
+  --accent: #a78bfa;
+}
+[data-theme="minimal"] {
+  --bg-gradient: linear-gradient(to bottom right, #fafafa, #f4f4f5, #e4e4e7);
+  --card-bg: #ffffff;
+  --card-border: #e5e7eb;
+  --text-primary: #111111;
+  --text-secondary: #525252;
+  --accent: #2563eb;
+}
+[data-theme="monochrome"] {
+  --bg-gradient: linear-gradient(to bottom right, #1a1a1a, #262626, #404040);
+  --card-bg: #2e2e2e;
+  --card-border: #404040;
+  --text-primary: #e5e5e5;
+  --text-secondary: #a3a3a3;
+  --accent: #737373;
+}
+[data-theme="material"] {
+  --bg-gradient: linear-gradient(to bottom right, #f8fafc, #e2e8f0, #cbd5e1);
+  --card-bg: #ffffff;
+  --card-border: transparent;
+  --text-primary: #0f172a;
+  --text-secondary: #475569;
+  --accent: #1976d2;
+}
+
+/* -------------------------------------------------
+   Global styles
+   ------------------------------------------------- */
+html, body, #root {
+  @apply min-h-screen m-0 p-0 font-sans antialiased;
+  background: var(--bg-gradient);
+  color: var(--text-primary);
+  transition: background 0.5s ease;
+}
+* {
+  @apply transition-colors duration-300;
+}
+
+/* Ripple animation (used on cards) */
+.ripple {
+  position: absolute;
+  border-radius: 50%;
+  background: rgba(255,255,255,0.4);
+  transform: scale(0);
+  animation: ripple 0.6s linear;
+  pointer-events: none;
+}
+@keyframes ripple {
+  to { transform: scale(4); opacity: 0; }
+}
